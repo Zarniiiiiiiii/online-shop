@@ -1,0 +1,46 @@
+@startuml
+actor User as U
+
+participant "Login\n(component)" as Login
+participant "AuthContext" as Auth
+participant "App" as App
+participant "ProductList" as PL
+participant "Cart" as Cart
+participant "Checkout" as Checkout
+participant "ShopContext" as Shop
+
+== Login ==
+
+U -> Login : introduce identifier + password\napasa "Login"
+Login -> Auth : login(identifier, password)
+Auth -> Auth : seteaza user fake\nsalveaza in localStorage
+Auth --> Login : succes
+Login --> App : context actualizat (user logat)
+
+== Navigare si adaugare produse ==
+
+U -> App : alege tab "Produse"
+App -> PL : afiseaza lista de produse
+U -> PL : click "Adauga in cos" (pentru un produs)
+PL -> Shop : addToCart(productId)
+Shop -> Shop : actualizeaza cartItems
+
+U -> App : alege tab "Cos"
+App -> Cart : afiseaza cosul
+Cart -> Shop : getCartDetailedItems(), getCartTotal()
+
+== Finalizare comanda ==
+
+U -> Cart : click "Continua la plata"
+Cart --> App : goToCheckout()
+App -> Checkout : afiseaza pagina de checkout
+
+Checkout -> Shop : getCartDetailedItems(), getCartTotal()
+
+U -> Checkout : click "Plaseaza comanda"
+Checkout -> Shop : placeOrder()
+Shop -> Shop : verifica stoc\ncreeaza Order\nscade stock\ncurata cos
+Shop --> Checkout : Result(success, message)
+Checkout --> U : afiseaza mesaj "Comanda a fost plasata cu succes."
+
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+
+actor "Vizitator" as Visitor
+actor "Client" as Client
+actor "Admin" as Admin
+
+rectangle "Magazin Online Simplu" {
+
+  (Vizualizeaza pagina de login) as UC_LoginPage
+  (Autentificare) as UC_Login
+  (Logout) as UC_Logout
+
+  (Vizualizeaza produse) as UC_ViewProducts
+  (Adauga produs in cos) as UC_AddToCart
+  (Vizualizeaza cosul) as UC_ViewCart
+  (Modifica cantitatea in cos) as UC_UpdateCart
+  (Plaseaza comanda) as UC_PlaceOrder
+  (Simuleaza plata) as UC_Pay
+  (Vizualizeaza istoricul comenzilor) as UC_ViewOrders
+
+  UC_PlaceOrder --> UC_Pay : <<include>>
+
+}
+
+Visitor --> UC_LoginPage
+Visitor --> UC_Login
+
+Client --> UC_Logout
+Client --> UC_ViewProducts
+Client --> UC_AddToCart
+Client --> UC_ViewCart
+Client --> UC_UpdateCart
+Client --> UC_PlaceOrder
+Client --> UC_ViewOrders
+
+' Admin momentan nu are UI dedicat, dar il las conceptual
+Admin --> UC_ViewProducts
+
+@enduml

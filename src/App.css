@@ -1,0 +1,178 @@
+/* src/App.css */
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* HEADER */
+
+header {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+header h1 {
+  margin: 0 0 1.5rem 0;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #f9fafb;           /* titlul mare alb pe fundal închis */
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.user-info {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+/* NAV */
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+button {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #4b5563;
+  background: #111827;
+  color: #f9fafb;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+button:hover:not(:disabled) {
+  background: #1f2937;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MAIN */
+
+main {
+  margin-top: 1rem;
+}
+
+/* GRID PRODUSE */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+/* CARD GENERIC */
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: #f9fafb;
+  color: #111827;          /* text închis în card */
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* TABEL COȘ */
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #111827;
+}
+
+.cart-table th,
+.cart-table td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.cart-table input[type="number"] {
+  width: 60px;
+}
+
+/* LOGIN */
+
+.login-container {
+  max-width: 420px;
+  margin: 0 auto;               /* centrează cardul pe orizontală */
+  padding: 1.5rem 1.75rem;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;          /* card alb */
+  color: #111827;               /* text închis în login */
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.35);
+}
+
+.login-container h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.login-container p {
+  margin: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  gap: 0.25rem;
+  color: #111827;             /* IMPORTANT: etichetele să fie închise la culoare */
+}
+
+.login-form input {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.login-form input:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+/* Buton de login puțin diferit */
+.login-form button {
+  margin-top: 0.25rem;
+  width: 100%;
+  background: #111827;
+  border-color: #111827;
+  color: #f9fafb;
+  font-weight: 600;
+}

@@ -1,0 +1,116 @@
+@startuml
+set namespaceSeparator ::
+
+package "Context" {
+  class "AuthContext" as AuthContext {
+    - user : User [0..1]
+    - isLoggedIn : boolean
+    + login(identifier, password)
+    + logout()
+  }
+
+  class "ShopContext" as ShopContext {
+    - products : Product[*]
+    - cartItems : CartItem[*]
+    - orders : Order[*]
+    + addToCart(productId)
+    + removeFromCart(productId)
+    + updateQuantity(productId, quantity)
+    + clearCart()
+    + getCartTotal() : number
+    + getCartDetailedItems() : CartItemDetailed[*]
+    + placeOrder() : Result
+  }
+}
+
+package "React Components" {
+  class "App" as App {
+    - view : string
+    + render()
+  }
+
+  class "Login" as Login {
+    - identifier : string
+    - password : string
+    + handleSubmit()
+  }
+
+  class "ProductList" as ProductList {
+    + render()
+  }
+
+  class "Cart" as Cart {
+    + goToCheckout()  ' prop
+    + render()
+  }
+
+  class "Checkout" as Checkout {
+    - message : string
+    + handlePlaceOrder()
+  }
+
+  class "OrderHistory" as OrderHistory {
+    + render()
+  }
+}
+
+package "Models (logice)" {
+  class "User" as User {
+    + id : string
+    + name : string
+  }
+
+  class "Product" as Product {
+    + id : number
+    + name : string
+    + description : string
+    + price : number
+    + stock : number
+  }
+
+  class "CartItem" as CartItem {
+    + productId : number
+    + quantity : number
+  }
+
+  class "CartItemDetailed" as CartItemDetailed {
+    + product : Product
+    + quantity : number
+    + subtotal : number
+  }
+
+  class "Order" as Order {
+    + id : number
+    + items : CartItemDetailed[*]
+    + total : number
+    + status : string
+    + date : string
+  }
+
+  class "Result" as Result {
+    + success : boolean
+    + message : string
+  }
+}
+
+' Relații între contexte și componente
+App --> AuthContext : foloseste\n(useAuth)
+App --> ShopContext : foloseste\n(ShopProvider)
+
+Login --> AuthContext : login()
+ProductList --> ShopContext : products, addToCart()
+Cart --> ShopContext : getCartDetailedItems(),\ngetCartTotal(),\nupdateQuantity(), removeFromCart()
+Checkout --> ShopContext : getCartDetailedItems(),\ngetCartTotal(), placeOrder()
+OrderHistory --> ShopContext : orders
+
+' Relații în model
+ShopContext "1" o-- "*" Product : gestioneaza
+ShopContext "1" o-- "*" CartItem : gestioneaza
+ShopContext "1" o-- "*" Order : gestioneaza
+
+Order "1" o-- "*" CartItemDetailed
+CartItemDetailed "1" --> "1" Product
+
+AuthContext "1" o-- "0..1" User
+
+@enduml
